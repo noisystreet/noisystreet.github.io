@@ -5,12 +5,12 @@
   "pages": {
     "docs": {
       "title": "文档与笔记",
-      "subtitle": "技术文档与读书笔记：编译器、体系结构、编程语言、深度学习。",
+      "subtitle": "读万卷书，行万里路。",
       "description": "noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。"
     },
     "projects": {
       "title": "开源项目",
-      "subtitle": "自己写的小工具：编译器、运行时、Agent 与系统基础设施。",
+      "subtitle": "读万卷书，行万里路。",
       "description": "noisystreet 的开源项目索引：编译器、运行时、Agent 与系统基础设施。"
     }
   },
