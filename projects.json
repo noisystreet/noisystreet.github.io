@@ -16,6 +16,7 @@
   },
   "categories": [
     { "id": "arch", "name": "体系结构" },
+    { "id": "language", "name": "编程语言" },
     { "id": "deep-learning", "name": "深度学习" },
     { "id": "tooling", "name": "工具链" }
   ],
@@ -55,6 +56,12 @@
       "title": "Linux 操作系统教程",
       "desc": "进程调度、内存管理、文件系统与同步机制，兼含实验代码与内核源码分析。",
       "category": "arch"
+    },
+    {
+      "slug": "python_source_internal",
+      "title": "CPython 源码深度解读",
+      "desc": "从对象模型、字节码求值到编译器、GC、并发与扩展机制，系统梳理 CPython 内部实现。",
+      "category": "language"
     },
     {
       "slug": "agent_applications",
