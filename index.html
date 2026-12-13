@@ -5,6 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>noisystreet · 文档与笔记</title>
 <meta name="description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
+<link rel="canonical" href="https://noisystreet.github.io/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="noisystreet">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="noisystreet · 文档与笔记">
+<meta property="og:description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
+<meta property="og:url" content="https://noisystreet.github.io/">
+<meta property="og:image" content="https://noisystreet.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="noisystreet · 文档与笔记">
+<meta name="twitter:description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
+<meta name="twitter:image" content="https://noisystreet.github.io/og.png">
 <style>
   :root {
     --bg: #f7f7f5;
@@ -36,6 +51,7 @@
           "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   }
   a { color: inherit; text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 72px; }
 
   header { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
@@ -103,7 +119,80 @@
     flex-wrap: wrap;
     gap: 8px;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .card:hover { transform: none; }
+  }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "noisystreet · 文档与笔记",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "深入理解 GPU",
+      "url": "https://noisystreet.github.io/gpu_internal/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "x86_64 汇编语言教程",
+      "url": "https://noisystreet.github.io/x86_64_assembly/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Deep Dive Into CUDA",
+      "url": "https://noisystreet.github.io/deep_dive_into_cuda/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "浅入深出 LLVM",
+      "url": "https://noisystreet.github.io/deep_dive_into_llvm/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "Linux 设备驱动教程",
+      "url": "https://noisystreet.github.io/linux_driver_tutorial/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Linux 操作系统教程",
+      "url": "https://noisystreet.github.io/linux_operating_system/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "GitHub 专家指南",
+      "url": "https://noisystreet.github.io/github_expert/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "浅入深出 Agent 应用",
+      "url": "https://noisystreet.github.io/agent_applications/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "深入浅出 llama.cpp",
+      "url": "https://noisystreet.github.io/deep_dive_into_llamacpp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "浅入深出 torch.compile",
+      "url": "https://noisystreet.github.io/deep_dive_into_torch_compile/"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
