@@ -1,0 +1,218 @@
+/* 全站阅读增强：连续翻页、阅读进度、快捷键提示。
+   只新增元素，不覆盖各项目原有主题排版，避免影响既有样式。 */
+
+:root {
+  --reader-accent: #2f6feb;
+  --reader-accent-soft: #eef4ff;
+  --reader-text: #1f2933;
+  --reader-muted: #6b7280;
+  --reader-line: #e5e7eb;
+  --reader-surface: #ffffff;
+}
+
+.reader-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 3000;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reader-progress > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, #4f8cff, #2f6feb);
+  transition: width 80ms linear;
+}
+
+.reader-toolbar {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 2500;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reader-toolbar a,
+.reader-toolbar button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--reader-line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  color: #374151;
+  font-size: 17px;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+  transition: color 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.reader-toolbar a:hover,
+.reader-toolbar button:hover {
+  color: var(--reader-accent);
+  border-color: #bfd3ff;
+  transform: translateY(-1px);
+}
+
+.reader-toolbar a:focus-visible,
+.reader-toolbar button:focus-visible,
+.reader-continue button:focus-visible,
+.reader-continue a:focus-visible {
+  outline: 2px solid var(--reader-accent);
+  outline-offset: 2px;
+}
+
+.reader-continue {
+  margin: 3.2rem auto 2rem;
+  max-width: 44rem;
+  padding: 1.5rem 1.4rem 1.3rem;
+  border: 1px solid var(--reader-line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fafc 0%, var(--reader-surface) 100%);
+  color: var(--reader-text);
+  text-align: center;
+  font-family: inherit;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  overflow-anchor: none;
+}
+
+.reader-continue-label {
+  margin-bottom: 0.35rem;
+  color: var(--reader-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.reader-continue-title {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.reader-continue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.reader-continue button,
+.reader-continue a.reader-continue-button {
+  display: inline-block;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--reader-accent);
+  border-radius: 999px;
+  background: var(--reader-accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.reader-continue button:hover,
+.reader-continue a.reader-continue-button:hover {
+  background: #1f5fd6;
+  border-color: #1f5fd6;
+}
+
+.reader-continue button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.reader-continue button.reader-continue-auto {
+  background: transparent;
+  color: var(--reader-muted);
+  border-color: var(--reader-line);
+}
+
+.reader-continue button.reader-continue-auto:hover {
+  color: var(--reader-accent);
+  border-color: #bfd3ff;
+  background: var(--reader-accent-soft);
+}
+
+.reader-continue-hint {
+  margin-top: 0.85rem;
+  color: var(--reader-muted);
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.reader-continue-end .reader-continue-title {
+  margin-bottom: 1rem;
+}
+
+.reader-section {
+  position: relative;
+}
+
+.reader-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 3rem 0 1.6rem;
+  color: var(--reader-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.reader-divider::before,
+.reader-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--reader-line);
+}
+
+@media (max-width: 640px) {
+  .reader-toolbar {
+    right: 12px;
+    bottom: 14px;
+  }
+
+  .reader-continue {
+    margin: 2.4rem 0.6rem 1.4rem;
+    padding: 1.2rem 1rem 1.1rem;
+  }
+
+  .reader-toolbar a,
+  .reader-toolbar button {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-progress > span,
+  .reader-toolbar a,
+  .reader-toolbar button {
+    transition: none;
+  }
+}
+
+@media print {
+  .reader-progress,
+  .reader-toolbar,
+  .reader-continue {
+    display: none !important;
+  }
+}
