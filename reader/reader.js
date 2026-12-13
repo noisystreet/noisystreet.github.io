@@ -322,8 +322,15 @@
           /* file:// 等环境忽略 */
         }
 
+        /* 先复位加载状态并重绘页尾，再交给公式/图表异步排版，
+           避免排版卡住时按钮永久停留在“正在加载…” */
+        loading = false;
+        loadingNext = false;
         renderFooter();
         updateProgress();
+        window.setTimeout(function () {
+          armed = true;
+        }, 600);
         return typeset(wrapper);
       })
       .catch(function (err) {
@@ -336,12 +343,7 @@
       .then(function () {
         loading = false;
         loadingNext = false;
-        if (!failed) {
-          renderFooter();
-          window.setTimeout(function () {
-            armed = true;
-          }, 600);
-        }
+        if (!failed) renderFooter();
       });
   }
 
