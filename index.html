@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noisystreet · 文档与笔记</title>
+<meta name="description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
+<style>
+  :root {
+    --bg: #f7f7f5;
+    --fg: #1f2328;
+    --muted: #6a737d;
+    --card: #ffffff;
+    --border: #e3e3e0;
+    --accent: #2f6f4e;
+    --code: #eef2ef;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --fg: #e6e8ea;
+      --muted: #9aa4ad;
+      --card: #1b1f23;
+      --border: #2b3138;
+      --accent: #7fc3a0;
+      --code: #232a2f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px 72px; }
+
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
+  header h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    letter-spacing: -0.01em;
+  }
+  header p { margin: 0; color: var(--muted); font-size: 15px; }
+  header .links { margin-top: 18px; display: flex; gap: 18px; font-size: 14px; }
+  header .links a { color: var(--accent); border-bottom: 1px solid transparent; }
+  header .links a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-top: 48px; }
+  section h2 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  section h2 span { font-weight: 400; letter-spacing: 0; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .card .meta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag {
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--code);
+    color: var(--accent);
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+  }
+  footer {
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>noisystreet</h1>
+    <p>技术文档与读书笔记：编译器、体系结构、编程语言、深度学习。</p>
+    <div class="links">
+      <a href="https://github.com/noisystreet">GitHub</a>
+      <a href="#arch">体系结构</a>
+      <a href="#lang">编程语言</a>
+      <a href="#dl">深度学习</a>
+    </div>
+  </header>
+
+  <section id="arch">
+    <h2>体系结构 <span>· 5 篇</span></h2>
+    <div class="grid">
+      <a class="card" href="https://deep-dive-into-llvm.readthedocs.io/">
+        <h3>浅入深出 LLVM</h3>
+        <p>两卷本：LLVM 核心基础设施与优化管道，以及 MLIR 方言、变换与多级 lowering。</p>
+        <div class="meta"><span class="tag">Docs</span>deep-dive-into-llvm</div>
+      </a>
+      <a class="card" href="https://deep-dive-into-cuda.readthedocs.io/zh-cn/latest/">
+        <h3>Deep Dive Into CUDA</h3>
+        <p>CUDA 编程模型、编译流程、工具链与运行时，附可运行的示例代码。</p>
+        <div class="meta"><span class="tag">Docs</span>deep-dive-into-cuda</div>
+      </a>
+      <a class="card" href="https://gpu-internal.readthedocs.io/zh-cn/latest/">
+        <h3>深入理解 GPU</h3>
+        <p>GPU 硬件架构、执行模型、驱动与运行时（CUDA/ROCm/Intel/Vulkan）、虚拟化与互联。</p>
+        <div class="meta"><span class="tag">Docs</span>gpu-internal</div>
+      </a>
+      <a class="card" href="https://x86-64-assembly.readthedocs.io/zh-cn/latest/">
+        <h3>x86_64 汇编语言教程</h3>
+        <p>从架构与指令集到子程序、浮点、系统调用、优化与多线程的系统教程。</p>
+        <div class="meta"><span class="tag">Docs</span>x86-64-assembly</div>
+      </a>
+      <a class="card" href="https://linux-operating-system.readthedocs.io/zh-cn/latest/">
+        <h3>Linux 操作系统教程</h3>
+        <p>引导、进程、内存、文件系统、网络、系统调用、安全与 KVM 虚拟化。</p>
+        <div class="meta"><span class="tag">Docs</span>linux-operating-system</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="lang">
+    <h2>编程语言 <span>· 3 篇</span></h2>
+    <div class="grid">
+      <a class="card" href="https://python-source-internal.readthedocs.io/zh-cn/latest/">
+        <h3>python-source-internal</h3>
+        <p>CPython 源码解读：对象系统、GC、编译器、执行引擎、GIL 与自由线程、扩展模块。</p>
+        <div class="meta"><span class="tag">Docs</span>python-source-internal</div>
+      </a>
+      <a class="card" href="https://cppengineernotes.readthedocs.io/zh_CN/latest/">
+        <h3>C++ 工程师笔记</h3>
+        <p>C++ 语言基础、编译器与运行时、优秀库赏析，以及 CUDA 拓展与阅读笔记。</p>
+        <div class="meta"><span class="tag">Docs</span>cppengineernotes</div>
+      </a>
+      <a class="card" href="https://github-expert.readthedocs.io/zh-cn/latest/">
+        <h3>GitHub 专家指南</h3>
+        <p>从仓库管理、协作工作流到 Actions 自动化（CI/CD）的完整教程。</p>
+        <div class="meta"><span class="tag">Docs</span>github-expert</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="dl">
+    <h2>深度学习 <span>· 3 篇</span></h2>
+    <div class="grid">
+      <a class="card" href="https://noisystreet.github.io/deep_dive_into_torch_compile/">
+        <h3>浅入深出 torch.compile</h3>
+        <p>TorchDynamo、AOTAutograd、Inductor、Triton 代码生成与调试分析的源码级剖析。</p>
+        <div class="meta"><span class="tag">Pages</span>deep_dive_into_torch_compile</div>
+      </a>
+      <a class="card" href="https://noisystreet.github.io/deep_dive_into_llamacpp/">
+        <h3>深入浅出 llama.cpp</h3>
+        <p>GGML 张量库、GGUF 格式、量化、KV Cache、批处理与推理主循环的实现细节。</p>
+        <div class="meta"><span class="tag">Pages</span>deep_dive_into_llamacpp</div>
+      </a>
+      <a class="card" href="https://agent-keytech.readthedocs.io/zh-cn/latest/">
+        <h3>大模型 Agent 核心技术</h3>
+        <p>Agent 的工作原理、工具调用、上下文管理与工程化落地实践。</p>
+        <div class="meta"><span class="tag">Docs</span>agent-keytech</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 noisystreet</span>
+    <span>由 GitHub Pages 托管</span>
+  </footer>
+</div>
+</body>
+</html>
