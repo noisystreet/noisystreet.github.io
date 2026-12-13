@@ -2,56 +2,71 @@
   "site": "https://noisystreet.github.io/",
   "title": "noisystreet · 文档与笔记",
   "description": "noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。",
+  "categories": [
+    { "id": "arch", "name": "体系结构" },
+    { "id": "deep-learning", "name": "深度学习" },
+    { "id": "tooling", "name": "工具链" }
+  ],
   "projects": [
     {
       "slug": "gpu_internal",
       "title": "深入理解 GPU",
-      "desc": "SM 微架构、Warp 调度、存储层次与显存带宽，从硬件角度理解 GPU 执行模型。"
+      "desc": "SM 微架构、Warp 调度、存储层次与显存带宽，从硬件角度理解 GPU 执行模型。",
+      "category": "arch"
     },
     {
       "slug": "x86_64_assembly",
       "title": "x86_64 汇编语言教程",
-      "desc": "寄存器与指令集、调用约定、SIMD 向量化与优化，兼顾 AT&T 与 Intel 语法。"
+      "desc": "寄存器与指令集、调用约定、SIMD 向量化与优化，兼顾 AT&T 与 Intel 语法。",
+      "category": "arch"
     },
     {
       "slug": "deep_dive_into_cuda",
       "title": "Deep Dive Into CUDA",
-      "desc": "CUDA 编程模型、执行模型、内存层次与 kernel 优化，深入 GPU 并行计算。"
+      "desc": "CUDA 编程模型、执行模型、内存层次与 kernel 优化，深入 GPU 并行计算。",
+      "category": "arch"
     },
     {
       "slug": "deep_dive_into_llvm",
       "title": "浅入深出 LLVM",
-      "desc": "第一卷 LLVM 核心：IR、Pass 与后端；第二卷 MLIR 多层中间表示与方言体系。"
+      "desc": "第一卷 LLVM 核心：IR、Pass 与后端；第二卷 MLIR 多层中间表示与方言体系。",
+      "category": "arch"
     },
     {
       "slug": "linux_driver_tutorial",
       "title": "Linux 设备驱动教程",
-      "desc": "字符设备、并发控制、中断与平台驱动，从模块编写到内核接口实践。"
+      "desc": "字符设备、并发控制、中断与平台驱动，从模块编写到内核接口实践。",
+      "category": "arch"
     },
     {
       "slug": "linux_operating_system",
       "title": "Linux 操作系统教程",
-      "desc": "进程调度、内存管理、文件系统与同步机制，兼含实验代码与内核源码分析。"
-    },
-    {
-      "slug": "github_expert",
-      "title": "GitHub 专家指南",
-      "desc": "从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。"
+      "desc": "进程调度、内存管理、文件系统与同步机制，兼含实验代码与内核源码分析。",
+      "category": "arch"
     },
     {
       "slug": "agent_applications",
       "title": "浅入深出 Agent 应用",
-      "desc": "从应用到工程构建能落地的 AI Agent 系统：模型能力、提示词与上下文工程、实战案例。"
+      "desc": "从应用到工程构建能落地的 AI Agent 系统：模型能力、提示词与上下文工程、实战案例。",
+      "category": "deep-learning"
     },
     {
       "slug": "deep_dive_into_llamacpp",
       "title": "深入浅出 llama.cpp",
-      "desc": "GGML 张量库、GGUF 格式、量化、KV Cache、批处理与推理主循环的实现细节。"
+      "desc": "GGML 张量库、GGUF 格式、量化、KV Cache、批处理与推理主循环的实现细节。",
+      "category": "deep-learning"
     },
     {
       "slug": "deep_dive_into_torch_compile",
       "title": "浅入深出 torch.compile",
-      "desc": "TorchDynamo、AOTAutograd、Inductor、Triton 代码生成与调试分析的源码级剖析。"
+      "desc": "TorchDynamo、AOTAutograd、Inductor、Triton 代码生成与调试分析的源码级剖析。",
+      "category": "deep-learning"
+    },
+    {
+      "slug": "github_expert",
+      "title": "GitHub 专家指南",
+      "desc": "从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。",
+      "category": "tooling"
     }
   ]
 }

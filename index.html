@@ -61,16 +61,31 @@
   header .links a { color: var(--accent); border-bottom: 1px solid transparent; }
   header .links a:hover { border-bottom-color: var(--accent); }
 
-  section { margin-top: 48px; }
-  section h2 {
-    margin: 0 0 4px;
+  .cat-nav {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 18px;
     font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
   }
-  section h2 span { font-weight: 400; letter-spacing: 0; }
+  .cat-nav .total { color: var(--muted); }
+  .cat-nav a { color: var(--muted); border-bottom: 1px solid transparent; }
+  .cat-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .cat-nav .n { margin-left: 4px; font-variant-numeric: tabular-nums; opacity: 0.75; }
+
+  section.cat { margin-top: 38px; scroll-margin-top: 24px; }
+  section.cat h2 {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--fg);
+  }
+  section.cat h2 span { font-size: 12px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); }
 
   .grid {
     display: grid;
@@ -79,6 +94,7 @@
     margin-top: 16px;
   }
   .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -89,25 +105,29 @@
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .card h3 { margin: 0; font-size: 16px; font-weight: 600; }
+  .card h3 {
+    margin: 0;
+    padding-right: 24px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+  .card:hover h3 { color: var(--accent); }
   .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-  .card .meta {
-    margin-top: auto;
-    padding-top: 10px;
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .tag {
-    padding: 1px 7px;
-    border-radius: 999px;
-    background: var(--code);
+  .card::after {
+    content: "→";
+    position: absolute;
+    top: 18px;
+    right: 20px;
     color: var(--accent);
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
   }
+  .card:hover::after,
+  .card:focus-visible::after { opacity: 1; transform: none; }
   footer {
     margin-top: 64px;
     padding-top: 24px;
@@ -120,8 +140,9 @@
     gap: 8px;
   }
   @media (prefers-reduced-motion: reduce) {
-    .card { transition: none; }
+    .card, .card h3, .card::after { transition: none; }
     .card:hover { transform: none; }
+    .card::after { transform: none; }
   }
 </style>
 <script type="application/ld+json">
@@ -169,26 +190,26 @@
     {
       "@type": "ListItem",
       "position": 7,
-      "name": "GitHub 专家指南",
-      "url": "https://noisystreet.github.io/github_expert/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
       "name": "浅入深出 Agent 应用",
       "url": "https://noisystreet.github.io/agent_applications/"
     },
     {
       "@type": "ListItem",
-      "position": 9,
+      "position": 8,
       "name": "深入浅出 llama.cpp",
       "url": "https://noisystreet.github.io/deep_dive_into_llamacpp/"
     },
     {
       "@type": "ListItem",
-      "position": 10,
+      "position": 9,
       "name": "浅入深出 torch.compile",
       "url": "https://noisystreet.github.io/deep_dive_into_torch_compile/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "GitHub 专家指南",
+      "url": "https://noisystreet.github.io/github_expert/"
     }
   ]
 }
@@ -204,58 +225,67 @@
     </div>
   </header>
 
-  <section id="docs">
-    <h2>文档 <span>· 10 篇</span></h2>
+  <nav class="cat-nav" aria-label="文档分类">
+    <span class="total">共 10 篇</span>
+    <a href="#cat-arch">体系结构<span class="n">6</span></a>
+    <a href="#cat-deep-learning">深度学习<span class="n">3</span></a>
+    <a href="#cat-tooling">工具链<span class="n">1</span></a>
+  </nav>
+
+  <section class="cat" id="cat-arch">
+    <h2>体系结构 <span>· 6 篇</span></h2>
     <div class="grid">
       <a class="card" href="https://noisystreet.github.io/gpu_internal/">
         <h3>深入理解 GPU</h3>
         <p>SM 微架构、Warp 调度、存储层次与显存带宽，从硬件角度理解 GPU 执行模型。</p>
-        <div class="meta"><span class="tag">Pages</span>gpu_internal</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/x86_64_assembly/">
         <h3>x86_64 汇编语言教程</h3>
         <p>寄存器与指令集、调用约定、SIMD 向量化与优化，兼顾 AT&amp;T 与 Intel 语法。</p>
-        <div class="meta"><span class="tag">Pages</span>x86_64_assembly</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/deep_dive_into_cuda/">
         <h3>Deep Dive Into CUDA</h3>
         <p>CUDA 编程模型、执行模型、内存层次与 kernel 优化，深入 GPU 并行计算。</p>
-        <div class="meta"><span class="tag">Pages</span>deep_dive_into_cuda</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/deep_dive_into_llvm/">
         <h3>浅入深出 LLVM</h3>
         <p>第一卷 LLVM 核心：IR、Pass 与后端；第二卷 MLIR 多层中间表示与方言体系。</p>
-        <div class="meta"><span class="tag">Pages</span>deep_dive_into_llvm</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/linux_driver_tutorial/">
         <h3>Linux 设备驱动教程</h3>
         <p>字符设备、并发控制、中断与平台驱动，从模块编写到内核接口实践。</p>
-        <div class="meta"><span class="tag">Pages</span>linux_driver_tutorial</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/linux_operating_system/">
         <h3>Linux 操作系统教程</h3>
         <p>进程调度、内存管理、文件系统与同步机制，兼含实验代码与内核源码分析。</p>
-        <div class="meta"><span class="tag">Pages</span>linux_operating_system</div>
       </a>
-      <a class="card" href="https://noisystreet.github.io/github_expert/">
-        <h3>GitHub 专家指南</h3>
-        <p>从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。</p>
-        <div class="meta"><span class="tag">Pages</span>github_expert</div>
-      </a>
+    </div>
+  </section>
+
+  <section class="cat" id="cat-deep-learning">
+    <h2>深度学习 <span>· 3 篇</span></h2>
+    <div class="grid">
       <a class="card" href="https://noisystreet.github.io/agent_applications/">
         <h3>浅入深出 Agent 应用</h3>
         <p>从应用到工程构建能落地的 AI Agent 系统：模型能力、提示词与上下文工程、实战案例。</p>
-        <div class="meta"><span class="tag">Pages</span>agent_applications</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/deep_dive_into_llamacpp/">
         <h3>深入浅出 llama.cpp</h3>
         <p>GGML 张量库、GGUF 格式、量化、KV Cache、批处理与推理主循环的实现细节。</p>
-        <div class="meta"><span class="tag">Pages</span>deep_dive_into_llamacpp</div>
       </a>
       <a class="card" href="https://noisystreet.github.io/deep_dive_into_torch_compile/">
         <h3>浅入深出 torch.compile</h3>
         <p>TorchDynamo、AOTAutograd、Inductor、Triton 代码生成与调试分析的源码级剖析。</p>
-        <div class="meta"><span class="tag">Pages</span>deep_dive_into_torch_compile</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="cat" id="cat-tooling">
+    <h2>工具链 <span>· 1 篇</span></h2>
+    <div class="grid">
+      <a class="card" href="https://noisystreet.github.io/github_expert/">
+        <h3>GitHub 专家指南</h3>
+        <p>从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。</p>
       </a>
     </div>
   </section>

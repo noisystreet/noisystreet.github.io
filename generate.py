@@ -33,9 +33,19 @@ CARD = (
     '      <a class="card" href="{url}">\n'
     "        <h3>{title}</h3>\n"
     "        <p>{desc}</p>\n"
-    '        <div class="meta"><span class="tag">Pages</span>{slug}</div>\n'
     "      </a>"
 )
+
+SECTION = (
+    '  <section class="cat" id="cat-{cat_id}">\n'
+    "    <h2>{name} <span>· {count} 篇</span></h2>\n"
+    '    <div class="grid">\n'
+    "{cards}\n"
+    "    </div>\n"
+    "  </section>"
+)
+
+NAV_ITEM = '    <a href="#cat-{cat_id}">{name}<span class="n">{count}</span></a>'
 
 SLUG_RE = re.compile(r"[a-z0-9][a-z0-9_-]*")
 
@@ -47,13 +57,24 @@ def fail(message: str) -> None:
 
 def load_data() -> dict:
     data = json.loads(PROJECTS.read_text(encoding="utf-8"))
-    for key in ("site", "title", "description", "projects"):
+    for key in ("site", "title", "description", "categories", "projects"):
         if not data.get(key):
             fail(f"projects.json 缺少字段：{key}")
 
+    category_ids: list[str] = []
+    for category in data["categories"]:
+        for key in ("id", "name"):
+            if not category.get(key):
+                fail(f"分类缺少字段 {key}：{category}")
+        if not SLUG_RE.fullmatch(category["id"]):
+            fail(f"分类 id 只能是 ASCII 小写字母、数字、- 或 _：{category['id']}")
+        if category["id"] in category_ids:
+            fail(f"分类 id 重复：{category['id']}")
+        category_ids.append(category["id"])
+
     seen: set[str] = set()
     for project in data["projects"]:
-        for key in ("slug", "title", "desc"):
+        for key in ("slug", "title", "desc", "category"):
             if not project.get(key):
                 fail(f"项目缺少字段 {key}：{project}")
         slug = project["slug"]
@@ -61,6 +82,8 @@ def load_data() -> dict:
             fail(f"slug 只能是 ASCII 小写字母、数字、- 或 _：{slug}")
         if slug in seen:
             fail(f"slug 重复：{slug}")
+        if project["category"] not in category_ids:
+            fail(f"项目 {slug} 的分类不存在：{project['category']}")
         seen.add(slug)
     return data
 
@@ -69,17 +92,34 @@ def render(data: dict) -> dict[str, str]:
     site = data["site"].rstrip("/") + "/"
     title = data["title"]
     description = data["description"]
-    projects = data["projects"]
 
-    cards = "\n".join(
-        CARD.format(
-            url=site + project["slug"] + "/",
-            title=html.escape(project["title"]),
-            desc=html.escape(project["desc"]),
-            slug=project["slug"],
+    grouped: dict[str, list[dict]] = {category["id"]: [] for category in data["categories"]}
+    for project in data["projects"]:
+        grouped[project["category"]].append(project)
+    ordered = [project for projects in grouped.values() for project in projects]
+
+    nav: list[str] = []
+    sections: list[str] = []
+    for category in data["categories"]:
+        members = grouped[category["id"]]
+        if not members:
+            print(f"提示：分类 {category['name']} 暂无项目，已跳过")
+            continue
+        name = html.escape(category["name"])
+        nav.append(NAV_ITEM.format(cat_id=category["id"], name=name, count=len(members)))
+        cards = "\n".join(
+            CARD.format(
+                url=site + project["slug"] + "/",
+                title=html.escape(project["title"]),
+                desc=html.escape(project["desc"]),
+            )
+            for project in members
         )
-        for project in projects
-    )
+        sections.append(
+            SECTION.format(
+                cat_id=category["id"], name=name, count=len(members), cards=cards
+            )
+        )
 
     json_ld = {
         "@context": "https://schema.org",
@@ -92,7 +132,7 @@ def render(data: dict) -> dict[str, str]:
                 "name": project["title"],
                 "url": site + project["slug"] + "/",
             }
-            for index, project in enumerate(projects, start=1)
+            for index, project in enumerate(ordered, start=1)
         ],
     }
 
@@ -101,8 +141,9 @@ def render(data: dict) -> dict[str, str]:
         "DESCRIPTION": html.escape(description),
         "CANONICAL": site,
         "OG_IMAGE": site.rstrip("/") + OG_IMAGE,
-        "COUNT": str(len(projects)),
-        "CARDS": cards,
+        "COUNT": str(len(ordered)),
+        "NAV": "\n".join(nav),
+        "SECTIONS": "\n\n".join(sections),
         "YEAR": str(date.today().year),
         "JSON_LD": json.dumps(json_ld, ensure_ascii=False, indent=2),
     }
@@ -114,7 +155,7 @@ def render(data: dict) -> dict[str, str]:
     if leftover:
         fail(f"模板中存在未替换的占位符：{', '.join(sorted(set(leftover)))}")
 
-    sitemap_urls = [site] + [site + project["slug"] + "/" for project in projects]
+    sitemap_urls = [site] + [site + project["slug"] + "/" for project in ordered]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
