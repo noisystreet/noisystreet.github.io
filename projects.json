@@ -1,7 +1,19 @@
 {
   "site": "https://noisystreet.github.io/",
-  "title": "noisystreet · 文档与笔记",
-  "description": "noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。",
+  "brand": "noisystreet",
+  "github": "https://github.com/noisystreet/",
+  "pages": {
+    "docs": {
+      "title": "文档与笔记",
+      "subtitle": "技术文档与读书笔记：编译器、体系结构、编程语言、深度学习。",
+      "description": "noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。"
+    },
+    "projects": {
+      "title": "开源项目",
+      "subtitle": "自己写的小工具：编译器、运行时、Agent 与系统基础设施。",
+      "description": "noisystreet 的开源项目索引：编译器、运行时、Agent 与系统基础设施。"
+    }
+  },
   "categories": [
     { "id": "arch", "name": "体系结构" },
     { "id": "deep-learning", "name": "深度学习" },
@@ -67,6 +79,67 @@
       "title": "GitHub 专家指南",
       "desc": "从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。",
       "category": "tooling"
+    }
+  ],
+  "opensource": [
+    {
+      "name": "CrabMate",
+      "desc": "基于 Rust 构建的 Agent。",
+      "language": "Rust",
+      "stars": 4
+    },
+    {
+      "name": "fanalyzer",
+      "desc": "Rust 基金分析工具，提供 CLI、Web 与 MCP 三种接入方式，面向个人研究与 Agent 集成。",
+      "language": "Rust",
+      "stars": 2
+    },
+    {
+      "name": "worbrow",
+      "desc": "Agent 搜索 CLI：驱动本地无头浏览器（Chrome / Firefox，自建 CDP / Marionette）检索网页，并提供原生 MCP 工具。",
+      "language": "Rust",
+      "stars": 1
+    },
+    {
+      "name": "hawthorn_os",
+      "desc": "用 Rust 编写的操作系统。",
+      "language": "Rust",
+      "stars": 1
+    },
+    {
+      "name": "cuda_uarch",
+      "desc": "用 CUDA 探测 GPU 微架构。",
+      "language": "Cuda",
+      "stars": 1
+    },
+    {
+      "name": "hacc",
+      "desc": "类 nvcc 的编译器。",
+      "language": "C++",
+      "stars": 0
+    },
+    {
+      "name": "coolruntime",
+      "desc": "类 CUDA 的运行时。",
+      "language": "C++",
+      "stars": 0
+    },
+    {
+      "name": "cpu_uarch",
+      "desc": "探测 CPU 微架构。",
+      "language": "C++",
+      "stars": 0
+    },
+    {
+      "name": "seekit",
+      "desc": "面向 CLI 与 Agent 的 Rust 搜索工具。",
+      "language": "Rust",
+      "stars": 0
+    },
+    {
+      "name": "rpeek",
+      "desc": "简洁的日志查看工具。",
+      "stars": 0
     }
   ]
 }

@@ -7,6 +7,7 @@
 <meta name="description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
 <link rel="canonical" href="https://noisystreet.github.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14171a" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -20,131 +21,6 @@
 <meta name="twitter:title" content="noisystreet · 文档与笔记">
 <meta name="twitter:description" content="noisystreet 的技术文档索引：编译器、体系结构、编程语言、深度学习。">
 <meta name="twitter:image" content="https://noisystreet.github.io/og.png">
-<style>
-  :root {
-    --bg: #f7f7f5;
-    --fg: #1f2328;
-    --muted: #6a737d;
-    --card: #ffffff;
-    --border: #e3e3e0;
-    --accent: #2f6f4e;
-    --code: #eef2ef;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14171a;
-      --fg: #e6e8ea;
-      --muted: #9aa4ad;
-      --card: #1b1f23;
-      --border: #2b3138;
-      --accent: #7fc3a0;
-      --code: #232a2f;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC",
-          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  }
-  a { color: inherit; text-decoration: none; }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px 72px; }
-
-  header { padding: 72px 0 40px; border-bottom: 1px solid var(--border); }
-  header h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.01em; }
-  header p { margin: 0; color: var(--muted); font-size: 15px; }
-  header .links { margin-top: 18px; display: flex; gap: 18px; font-size: 14px; }
-  header .links a { color: var(--accent); border-bottom: 1px solid transparent; }
-  header .links a:hover { border-bottom-color: var(--accent); }
-
-  .cat-nav {
-    margin-top: 28px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 6px 18px;
-    font-size: 13px;
-  }
-  .cat-nav .total { color: var(--muted); }
-  .cat-nav a { color: var(--muted); border-bottom: 1px solid transparent; }
-  .cat-nav a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  .cat-nav .n { margin-left: 4px; font-variant-numeric: tabular-nums; opacity: 0.75; }
-
-  section.cat { margin-top: 38px; scroll-margin-top: 24px; }
-  section.cat h2 {
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    font-size: 16px;
-    font-weight: 600;
-    letter-spacing: 0;
-    color: var(--fg);
-  }
-  section.cat h2 span { font-size: 12px; font-weight: 400; letter-spacing: 0.04em; color: var(--muted); }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 20px 22px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-  }
-  .card:hover { transform: translateY(-2px); border-color: var(--accent); }
-  .card h3 {
-    margin: 0;
-    padding-right: 24px;
-    font-size: 16px;
-    font-weight: 600;
-    transition: color 0.15s ease;
-  }
-  .card:hover h3 { color: var(--accent); }
-  .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
-  .card::after {
-    content: "→";
-    position: absolute;
-    top: 18px;
-    right: 20px;
-    color: var(--accent);
-    font-size: 15px;
-    line-height: 1.6;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.15s ease, transform 0.15s ease;
-  }
-  .card:hover::after,
-  .card:focus-visible::after { opacity: 1; transform: none; }
-  footer {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 13px;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card, .card h3, .card::after { transition: none; }
-    .card:hover { transform: none; }
-    .card::after { transform: none; }
-  }
-</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -218,11 +94,15 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>noisystreet</h1>
-    <p>技术文档与读书笔记：编译器、体系结构、编程语言、深度学习。</p>
-    <div class="links">
-      <a href="https://github.com/noisystreet">GitHub</a>
+    <div class="brand">
+      <h1><a href="index.html">noisystreet</a></h1>
+      <p>技术文档与读书笔记：编译器、体系结构、编程语言、深度学习。</p>
     </div>
+    <nav class="top-nav" aria-label="站点导航">
+      <a href="index.html" aria-current="page">文档笔记</a>
+      <a href="projects.html">开源项目</a>
+      <a href="https://github.com/noisystreet/" rel="noopener">GitHub</a>
+    </nav>
   </header>
 
   <nav class="cat-nav" aria-label="文档分类">

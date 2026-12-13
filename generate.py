@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""生成 noisystreet.github.io 的首页与站点元数据。
+"""生成 noisystreet.github.io 的页面与站点元数据。
 
 数据源：projects.json
-视图：template.html
-产物：index.html、robots.txt、sitemap.xml
+视图：template.html + style.css
+产物：index.html、projects.html、robots.txt、sitemap.xml
 
 用法：
     python3 generate.py                   # 重新生成产物
@@ -27,12 +27,26 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 PROJECTS = ROOT / "projects.json"
 TEMPLATE = ROOT / "template.html"
+STYLE = ROOT / "style.css"
 OG_IMAGE = "/og.png"
+
+NAV_LINKS = (
+    ("docs", "文档笔记", "index.html"),
+    ("projects", "开源项目", "projects.html"),
+)
 
 CARD = (
     '      <a class="card" href="{url}">\n'
     "        <h3>{title}</h3>\n"
     "        <p>{desc}</p>\n"
+    "      </a>"
+)
+
+REPO_CARD = (
+    '      <a class="card" href="{url}">\n'
+    "        <h3>{name}</h3>\n"
+    "        <p>{desc}</p>\n"
+    '        <div class="meta">{meta}</div>\n'
     "      </a>"
 )
 
@@ -45,9 +59,10 @@ SECTION = (
     "  </section>"
 )
 
-NAV_ITEM = '    <a href="#cat-{cat_id}">{name}<span class="n">{count}</span></a>'
+CAT_NAV_ITEM = '    <a href="#cat-{cat_id}">{name}<span class="n">{count}</span></a>'
 
 SLUG_RE = re.compile(r"[a-z0-9][a-z0-9_-]*")
+REPO_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 
 
 def fail(message: str) -> None:
@@ -57,9 +72,17 @@ def fail(message: str) -> None:
 
 def load_data() -> dict:
     data = json.loads(PROJECTS.read_text(encoding="utf-8"))
-    for key in ("site", "title", "description", "categories", "projects"):
+    for key in ("site", "brand", "github", "pages", "categories", "projects", "opensource"):
         if not data.get(key):
             fail(f"projects.json 缺少字段：{key}")
+
+    for page in ("docs", "projects"):
+        meta = data["pages"].get(page)
+        if not meta:
+            fail(f"pages 缺少页面：{page}")
+        for key in ("title", "subtitle", "description"):
+            if not meta.get(key):
+                fail(f"pages.{page} 缺少字段：{key}")
 
     category_ids: list[str] = []
     for category in data["categories"]:
@@ -85,14 +108,23 @@ def load_data() -> dict:
         if project["category"] not in category_ids:
             fail(f"项目 {slug} 的分类不存在：{project['category']}")
         seen.add(slug)
+
+    repos: set[str] = set()
+    for repo in data["opensource"]:
+        for key in ("name", "desc"):
+            if not repo.get(key):
+                fail(f"开源项目缺少字段 {key}：{repo}")
+        if not REPO_RE.fullmatch(repo["name"]):
+            fail(f"仓库名只能包含字母、数字、. _ -：{repo['name']}")
+        if repo["name"] in repos:
+            fail(f"仓库名重复：{repo['name']}")
+        if not isinstance(repo.get("stars", 0), int) or repo.get("stars", 0) < 0:
+            fail(f"仓库 {repo['name']} 的 stars 需为非负整数")
+        repos.add(repo["name"])
     return data
 
 
-def render(data: dict) -> dict[str, str]:
-    site = data["site"].rstrip("/") + "/"
-    title = data["title"]
-    description = data["description"]
-
+def build_docs(data: dict, site: str) -> tuple[str, list[dict]]:
     grouped: dict[str, list[dict]] = {category["id"]: [] for category in data["categories"]}
     for project in data["projects"]:
         grouped[project["category"]].append(project)
@@ -106,7 +138,7 @@ def render(data: dict) -> dict[str, str]:
             print(f"提示：分类 {category['name']} 暂无项目，已跳过")
             continue
         name = html.escape(category["name"])
-        nav.append(NAV_ITEM.format(cat_id=category["id"], name=name, count=len(members)))
+        nav.append(CAT_NAV_ITEM.format(cat_id=category["id"], name=name, count=len(members)))
         cards = "\n".join(
             CARD.format(
                 url=site + project["slug"] + "/",
@@ -121,6 +153,67 @@ def render(data: dict) -> dict[str, str]:
             )
         )
 
+    main = (
+        '  <nav class="cat-nav" aria-label="文档分类">\n'
+        f'    <span class="total">共 {len(ordered)} 篇</span>\n'
+        + "\n".join(nav)
+        + "\n  </nav>\n\n"
+        + "\n\n".join(sections)
+    )
+    return main, ordered
+
+
+def build_opensource(data: dict, site: str) -> tuple[str, list[dict]]:
+    github = data["github"].rstrip("/") + "/"
+    repos = data["opensource"]
+    cards: list[str] = []
+    for repo in repos:
+        meta: list[str] = []
+        if repo.get("language"):
+            meta.append(f'<span class="tag">{html.escape(repo["language"])}</span>')
+        if repo.get("stars"):
+            meta.append(f'<span class="star">★ {repo["stars"]}</span>')
+        cards.append(
+            REPO_CARD.format(
+                url=github + repo["name"],
+                name=html.escape(repo["name"]),
+                desc=html.escape(repo["desc"]),
+                meta="".join(meta),
+            )
+        )
+
+    main = (
+        '  <section class="cat" id="opensource">\n'
+        f"    <h2>开源项目 <span>· {len(repos)} 个</span></h2>\n"
+        '    <div class="grid">\n'
+        + "\n".join(cards)
+        + "\n    </div>\n  </section>"
+    )
+    return main, repos
+
+
+def nav_html(data: dict, active: str) -> str:
+    rows: list[str] = []
+    for key, name, href in NAV_LINKS:
+        current = ' aria-current="page"' if key == active else ""
+        rows.append(f'      <a href="{href}"{current}>{name}</a>')
+    rows.append(f'      <a href="{data["github"]}" rel="noopener">GitHub</a>')
+    return "\n".join(rows)
+
+
+def render_page(
+    data: dict,
+    template: str,
+    page_key: str,
+    filename: str,
+    main: str,
+    items: list[dict],
+) -> str:
+    site = data["site"].rstrip("/") + "/"
+    meta = data["pages"][page_key]
+    canonical = site if filename == "index.html" else site + filename
+    title = f'{data["brand"]} · {meta["title"]}'
+
     json_ld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -129,33 +222,61 @@ def render(data: dict) -> dict[str, str]:
             {
                 "@type": "ListItem",
                 "position": index,
-                "name": project["title"],
-                "url": site + project["slug"] + "/",
+                "name": item["name"],
+                "url": item["url"],
             }
-            for index, project in enumerate(ordered, start=1)
+            for index, item in enumerate(items, start=1)
         ],
     }
 
     values = {
         "TITLE": html.escape(title),
-        "DESCRIPTION": html.escape(description),
-        "CANONICAL": site,
+        "DESCRIPTION": html.escape(meta["description"]),
+        "BRAND": html.escape(data["brand"]),
+        "SUBTITLE": html.escape(meta["subtitle"]),
+        "CANONICAL": canonical,
         "OG_IMAGE": site.rstrip("/") + OG_IMAGE,
-        "COUNT": str(len(ordered)),
-        "NAV": "\n".join(nav),
-        "SECTIONS": "\n\n".join(sections),
+        "NAV": nav_html(data, page_key),
+        "MAIN": main,
         "YEAR": str(date.today().year),
         "JSON_LD": json.dumps(json_ld, ensure_ascii=False, indent=2),
     }
 
-    page = TEMPLATE.read_text(encoding="utf-8")
+    page = template
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
     leftover = re.findall(r"\{\{[A-Z_]+\}\}", page)
     if leftover:
         fail(f"模板中存在未替换的占位符：{', '.join(sorted(set(leftover)))}")
+    return page
 
-    sitemap_urls = [site] + [site + project["slug"] + "/" for project in ordered]
+
+def render(data: dict) -> dict[str, str]:
+    if not STYLE.exists():
+        fail("缺少 style.css")
+    site = data["site"].rstrip("/") + "/"
+    template = TEMPLATE.read_text(encoding="utf-8")
+
+    docs_main, doc_projects = build_docs(data, site)
+    oss_main, repos = build_opensource(data, site)
+
+    doc_items = [
+        {"name": project["title"], "url": site + project["slug"] + "/"}
+        for project in doc_projects
+    ]
+    repo_items = [
+        {"name": repo["name"], "url": data["github"].rstrip("/") + "/" + repo["name"]}
+        for repo in repos
+    ]
+
+    pages = {
+        "index.html": render_page(data, template, "docs", "index.html", docs_main, doc_items),
+        "projects.html": render_page(
+            data, template, "projects", "projects.html", oss_main, repo_items
+        ),
+    }
+
+    sitemap_urls = [site, site + "projects.html"] + [item["url"] for item in doc_items]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -164,7 +285,9 @@ def render(data: dict) -> dict[str, str]:
     )
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n"
 
-    return {"index.html": page, "sitemap.xml": sitemap, "robots.txt": robots}
+    pages["sitemap.xml"] = sitemap
+    pages["robots.txt"] = robots
+    return pages
 
 
 def write_outputs(outputs: dict[str, str]) -> None:
@@ -222,7 +345,7 @@ def check_links(data: dict) -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成 noisystreet.github.io 首页")
+    parser = argparse.ArgumentParser(description="生成 noisystreet.github.io 站点页面")
     parser.add_argument("--check", action="store_true", help="只校验，不写文件")
     parser.add_argument("--links", action="store_true", help="探测收录站点是否可访问")
     args = parser.parse_args()
