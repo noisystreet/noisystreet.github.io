@@ -40,6 +40,12 @@
       "category": "arch"
     },
     {
+      "slug": "cuda-programming",
+      "title": "CUDA 编程实战",
+      "desc": "开发环境、执行模型、内存模型与同步原语、API、NVCC、性能优化与常用库，附可编译运行的示例。",
+      "category": "arch"
+    },
+    {
       "slug": "deep_dive_into_llvm",
       "title": "浅入深出 LLVM",
       "desc": "第一卷 LLVM 核心：IR、Pass 与后端；第二卷 MLIR 多层中间表示与方言体系。",
