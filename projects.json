@@ -18,7 +18,8 @@
     { "id": "arch", "name": "体系结构" },
     { "id": "language", "name": "编程语言" },
     { "id": "deep-learning", "name": "深度学习" },
-    { "id": "tooling", "name": "工具链" }
+    { "id": "tooling", "name": "工具链" },
+    { "id": "philosophy", "name": "哲学" }
   ],
   "projects": [
     {
@@ -92,6 +93,12 @@
       "title": "GitHub 专家指南",
       "desc": "从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。",
       "category": "tooling"
+    },
+    {
+      "slug": "philosophy_of_software_development",
+      "title": "软件开发中的哲学原理",
+      "desc": "以哲学原理的视角审视软件开发：软件的本质、复杂性与抽象、方法论与辩证法、认识论、演化与伦理。",
+      "category": "philosophy"
     }
   ],
   "opensource": [
