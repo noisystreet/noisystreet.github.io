@@ -89,6 +89,12 @@
       "category": "deep-learning"
     },
     {
+      "slug": "llm_inference_optimization",
+      "title": "浅入深出大模型推理优化",
+      "desc": "从请求生命周期到 KV 缓存、批处理调度、注意力算子、量化、并行与投机解码，系统讲解大模型推理的原理与工程优化。",
+      "category": "deep-learning"
+    },
+    {
       "slug": "github_expert",
       "title": "GitHub 专家指南",
       "desc": "从仓库管理、协作工作流到 GitHub Actions 自动化（CI/CD）的完整教程。",
