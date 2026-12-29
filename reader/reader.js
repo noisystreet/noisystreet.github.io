@@ -163,7 +163,7 @@
       var homeLink = document.createElement("a");
       homeLink.className = "reader-continue-button";
       homeLink.href = HOME_URL;
-      homeLink.textContent = "返回文档导航";
+      homeLink.textContent = "返回主页";
       footer.appendChild(endTitle);
       footer.appendChild(homeLink);
       return;
@@ -456,10 +456,11 @@
     });
 
     var homeLink = document.createElement("a");
+    homeLink.className = "reader-home-link";
     homeLink.href = HOME_URL;
-    homeLink.textContent = "⌂";
-    homeLink.title = "返回文档导航";
-    homeLink.setAttribute("aria-label", "返回文档导航");
+    homeLink.textContent = "返回主页";
+    homeLink.title = "返回主页";
+    homeLink.setAttribute("aria-label", "返回主页");
 
     toolbar.appendChild(topButton);
     toolbar.appendChild(homeLink);

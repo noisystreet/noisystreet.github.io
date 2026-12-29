@@ -36,6 +36,7 @@
   z-index: 2500;
   display: flex;
   flex-direction: column;
+  align-items: flex-end;
   gap: 8px;
 }
 
@@ -64,6 +65,16 @@
   color: var(--reader-accent);
   border-color: #bfd3ff;
   transform: translateY(-1px);
+}
+
+.reader-toolbar a.reader-home-link {
+  width: auto;
+  height: auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .reader-toolbar a:focus-visible,
