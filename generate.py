@@ -42,17 +42,30 @@ CARD = (
     "      </a>"
 )
 
-REPO_CARD = (
-    '      <a class="card" href="{url}">\n'
-    "        <h3>{name}</h3>\n"
-    "        <p>{desc}</p>\n"
-    '        <div class="meta">{meta}</div>\n'
-    "      </a>"
+REPO_ITEM = (
+    '      <li>\n'
+    '        <a href="{url}">\n'
+    '          <span class="repo-main">\n'
+    '            <span class="repo-name">{name}</span>\n'
+    '            <span class="repo-desc">{desc}</span>\n'
+    '          </span>\n'
+    '          <span class="meta">{meta}</span>\n'
+    '        </a>\n'
+    '      </li>'
+)
+
+REPO_SECTION = (
+    '  <section class="cat" id="cat-{cat_id}">\n'
+    "    <h2>{name} <span>· {count} 个</span></h2>\n"
+    '    <ul class="repo-list">\n'
+    "{items}\n"
+    "    </ul>\n"
+    "  </section>"
 )
 
 SECTION = (
     '  <section class="cat" id="cat-{cat_id}">\n'
-    "    <h2>{name} <span>· {count} 篇</span></h2>\n"
+    "    <h2>{name} <span>· {count} {unit}</span></h2>\n"
     '    <div class="grid">\n'
     "{cards}\n"
     "    </div>\n"
@@ -72,7 +85,16 @@ def fail(message: str) -> None:
 
 def load_data() -> dict:
     data = json.loads(PROJECTS.read_text(encoding="utf-8"))
-    for key in ("site", "brand", "github", "pages", "categories", "projects", "opensource"):
+    for key in (
+        "site",
+        "brand",
+        "github",
+        "pages",
+        "categories",
+        "opensource_categories",
+        "projects",
+        "opensource",
+    ):
         if not data.get(key):
             fail(f"projects.json 缺少字段：{key}")
 
@@ -84,16 +106,21 @@ def load_data() -> dict:
             if not meta.get(key):
                 fail(f"pages.{page} 缺少字段：{key}")
 
-    category_ids: list[str] = []
-    for category in data["categories"]:
-        for key in ("id", "name"):
-            if not category.get(key):
-                fail(f"分类缺少字段 {key}：{category}")
-        if not SLUG_RE.fullmatch(category["id"]):
-            fail(f"分类 id 只能是 ASCII 小写字母、数字、- 或 _：{category['id']}")
-        if category["id"] in category_ids:
-            fail(f"分类 id 重复：{category['id']}")
-        category_ids.append(category["id"])
+    def collect_category_ids(key: str) -> list[str]:
+        ids: list[str] = []
+        for category in data[key]:
+            for field in ("id", "name"):
+                if not category.get(field):
+                    fail(f"分类缺少字段 {field}：{category}")
+            if not SLUG_RE.fullmatch(category["id"]):
+                fail(f"分类 id 只能是 ASCII 小写字母、数字、- 或 _：{category['id']}")
+            if category["id"] in ids:
+                fail(f"分类 id 重复：{category['id']}")
+            ids.append(category["id"])
+        return ids
+
+    category_ids = collect_category_ids("categories")
+    repo_category_ids = collect_category_ids("opensource_categories")
 
     seen: set[str] = set()
     for project in data["projects"]:
@@ -111,13 +138,15 @@ def load_data() -> dict:
 
     repos: set[str] = set()
     for repo in data["opensource"]:
-        for key in ("name", "desc"):
+        for key in ("name", "desc", "category"):
             if not repo.get(key):
                 fail(f"开源项目缺少字段 {key}：{repo}")
         if not REPO_RE.fullmatch(repo["name"]):
             fail(f"仓库名只能包含字母、数字、. _ -：{repo['name']}")
         if repo["name"] in repos:
             fail(f"仓库名重复：{repo['name']}")
+        if repo["category"] not in repo_category_ids:
+            fail(f"仓库 {repo['name']} 的分类不存在：{repo['category']}")
         if not isinstance(repo.get("stars", 0), int) or repo.get("stars", 0) < 0:
             fail(f"仓库 {repo['name']} 的 stars 需为非负整数")
         repos.add(repo["name"])
@@ -149,7 +178,11 @@ def build_docs(data: dict, site: str) -> tuple[str, list[dict]]:
         )
         sections.append(
             SECTION.format(
-                cat_id=category["id"], name=name, count=len(members), cards=cards
+                cat_id=category["id"],
+                name=name,
+                count=len(members),
+                unit="篇",
+                cards=cards,
             )
         )
 
@@ -165,31 +198,58 @@ def build_docs(data: dict, site: str) -> tuple[str, list[dict]]:
 
 def build_opensource(data: dict, site: str) -> tuple[str, list[dict]]:
     github = data["github"].rstrip("/") + "/"
-    repos = data["opensource"]
-    cards: list[str] = []
-    for repo in repos:
-        meta: list[str] = []
-        if repo.get("language"):
-            meta.append(f'<span class="tag">{html.escape(repo["language"])}</span>')
-        if repo.get("stars"):
-            meta.append(f'<span class="star">★ {repo["stars"]}</span>')
-        cards.append(
-            REPO_CARD.format(
-                url=github + repo["name"],
-                name=html.escape(repo["name"]),
-                desc=html.escape(repo["desc"]),
-                meta="".join(meta),
+    grouped: dict[str, list[dict]] = {
+        category["id"]: [] for category in data["opensource_categories"]
+    }
+    for repo in data["opensource"]:
+        grouped[repo["category"]].append(repo)
+    ordered = [repo for repos in grouped.values() for repo in repos]
+
+    nav: list[str] = []
+    sections: list[str] = []
+    for category in data["opensource_categories"]:
+        members = grouped[category["id"]]
+        if not members:
+            print(f"提示：开源分类 {category['name']} 暂无项目，已跳过")
+            continue
+        name = html.escape(category["name"])
+        nav.append(
+            CAT_NAV_ITEM.format(
+                cat_id=category["id"], name=name, count=len(members)
+            )
+        )
+        items: list[str] = []
+        for repo in members:
+            meta: list[str] = []
+            if repo.get("language"):
+                meta.append(f'<span class="tag">{html.escape(repo["language"])}</span>')
+            if repo.get("stars"):
+                meta.append(f'<span class="star">★ {repo["stars"]}</span>')
+            items.append(
+                REPO_ITEM.format(
+                    url=github + repo["name"],
+                    name=html.escape(repo["name"]),
+                    desc=html.escape(repo["desc"]),
+                    meta="".join(meta),
+                )
+            )
+        sections.append(
+            REPO_SECTION.format(
+                cat_id=category["id"],
+                name=name,
+                count=len(members),
+                items="\n".join(items),
             )
         )
 
     main = (
-        '  <section class="cat" id="opensource">\n'
-        f"    <h2>开源项目 <span>· {len(repos)} 个</span></h2>\n"
-        '    <div class="grid">\n'
-        + "\n".join(cards)
-        + "\n    </div>\n  </section>"
+        '  <nav class="cat-nav" aria-label="开源项目分类">\n'
+        f'    <span class="total">共 {len(ordered)} 个</span>\n'
+        + "\n".join(nav)
+        + "\n  </nav>\n\n"
+        + "\n\n".join(sections)
     )
-    return main, repos
+    return main, ordered
 
 
 def nav_html(data: dict, active: str) -> str:
