@@ -155,9 +155,15 @@ section.cat h2 span { font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
   flex-wrap: wrap;
   padding: 12px 2px;
 }
-.repo-main { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; flex: 1 1 320px; }
-.repo-name { font-size: 15px; font-weight: 600; transition: color 0.15s ease; }
-.repo-list a:hover .repo-name { color: var(--accent); }
+.repo-main { flex: 1 1 320px; }
+.repo-name {
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
 .repo-desc { font-size: 13.5px; color: var(--muted); }
 .repo-list .meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
