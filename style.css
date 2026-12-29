@@ -149,9 +149,9 @@ section.cat h2 span { font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
 .repo-list li { border-bottom: 1px solid var(--border); }
 .repo-list a {
   display: grid;
-  grid-template-columns: 9em minmax(0, 1fr) 7em;
+  grid-template-columns: 7em minmax(0, 1fr) 7em;
   align-items: baseline;
-  gap: 4px 16px;
+  gap: 4px 12px;
   padding: 12px 2px;
 }
 .repo-name {
@@ -162,7 +162,7 @@ section.cat h2 span { font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
-.repo-desc { font-size: 13.5px; color: var(--muted); }
+.repo-desc { font-size: 13.5px; color: var(--muted); text-align: left; }
 .repo-list .meta {
   display: flex;
   align-items: center;
