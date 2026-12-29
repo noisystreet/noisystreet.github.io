@@ -31,7 +31,7 @@ STYLE = ROOT / "style.css"
 OG_IMAGE = "/og.png"
 
 NAV_LINKS = (
-    ("docs", "文档笔记", "index.html"),
+    ("docs", "文档笔记", "./"),
     ("projects", "开源项目", "projects.html"),
 )
 
@@ -274,11 +274,28 @@ def render_page(
     canonical = site if filename == "index.html" else site + filename
     title = f'{data["brand"]} · {meta["title"]}'
 
-    json_ld = {
-        "@context": "https://schema.org",
-        "@type": "ItemList",
-        "name": title,
-        "itemListElement": [
+    if page_key == "projects":
+        list_items = [
+            {
+                "@type": "ListItem",
+                "position": index,
+                "item": {
+                    "@type": "SoftwareSourceCode",
+                    "name": item["name"],
+                    "description": item.get("description", ""),
+                    "url": item["url"],
+                    "codeRepository": item["url"],
+                    **(
+                        {"programmingLanguage": item["language"]}
+                        if item.get("language")
+                        else {}
+                    ),
+                },
+            }
+            for index, item in enumerate(items, start=1)
+        ]
+    else:
+        list_items = [
             {
                 "@type": "ListItem",
                 "position": index,
@@ -286,6 +303,28 @@ def render_page(
                 "url": item["url"],
             }
             for index, item in enumerate(items, start=1)
+        ]
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "name": data["brand"],
+                "url": site,
+                "inLanguage": "zh-CN",
+            },
+            {
+                "@type": "Person",
+                "name": data["brand"],
+                "url": site,
+                "sameAs": [data["github"]],
+            },
+            {
+                "@type": "ItemList",
+                "name": title,
+                "itemListElement": list_items,
+            },
         ],
     }
 
@@ -325,7 +364,12 @@ def render(data: dict) -> dict[str, str]:
         for project in doc_projects
     ]
     repo_items = [
-        {"name": repo["name"], "url": data["github"].rstrip("/") + "/" + repo["name"]}
+        {
+            "name": repo["name"],
+            "url": data["github"].rstrip("/") + "/" + repo["name"],
+            "description": repo["desc"],
+            "language": repo.get("language", ""),
+        }
         for repo in repos
     ]
 
@@ -336,11 +380,21 @@ def render(data: dict) -> dict[str, str]:
         ),
     }
 
-    sitemap_urls = [site, site + "projects.html"] + [item["url"] for item in doc_items]
+    sources = (PROJECTS, TEMPLATE, STYLE, Path(__file__).resolve())
+    lastmod = date.fromtimestamp(max(path.stat().st_mtime for path in sources)).isoformat()
+    sitemap_urls = [
+        (site, lastmod),
+        (site + "projects.html", lastmod),
+    ] + [(item["url"], None) for item in doc_items]
     sitemap = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(f"  <url><loc>{url}</loc></url>" for url in sitemap_urls)
+        + "\n".join(
+            f"  <url><loc>{url}</loc>"
+            + (f"<lastmod>{modified}</lastmod>" if modified else "")
+            + "</url>"
+            for url, modified in sitemap_urls
+        )
         + "\n</urlset>\n"
     )
     robots = f"User-agent: *\nAllow: /\n\nSitemap: {site}sitemap.xml\n"

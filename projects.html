@@ -24,87 +24,167 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "noisystreet · 开源项目",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "hacc",
-      "url": "https://github.com/noisystreet/hacc"
+      "@type": "WebSite",
+      "name": "noisystreet",
+      "url": "https://noisystreet.github.io/",
+      "inLanguage": "zh-CN"
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "coolruntime",
-      "url": "https://github.com/noisystreet/coolruntime"
+      "@type": "Person",
+      "name": "noisystreet",
+      "url": "https://noisystreet.github.io/",
+      "sameAs": [
+        "https://github.com/noisystreet/"
+      ]
     },
     {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "ctxas",
-      "url": "https://github.com/noisystreet/ctxas"
-    },
-    {
-      "@type": "ListItem",
-      "position": 4,
-      "name": "hawthorn_os",
-      "url": "https://github.com/noisystreet/hawthorn_os"
-    },
-    {
-      "@type": "ListItem",
-      "position": 5,
-      "name": "cuda_uarch",
-      "url": "https://github.com/noisystreet/cuda_uarch"
-    },
-    {
-      "@type": "ListItem",
-      "position": 6,
-      "name": "cpu_uarch",
-      "url": "https://github.com/noisystreet/cpu_uarch"
-    },
-    {
-      "@type": "ListItem",
-      "position": 7,
-      "name": "CrabMate",
-      "url": "https://github.com/noisystreet/CrabMate"
-    },
-    {
-      "@type": "ListItem",
-      "position": 8,
-      "name": "worbrow",
-      "url": "https://github.com/noisystreet/worbrow"
-    },
-    {
-      "@type": "ListItem",
-      "position": 9,
-      "name": "seekit",
-      "url": "https://github.com/noisystreet/seekit"
-    },
-    {
-      "@type": "ListItem",
-      "position": 10,
-      "name": "fanalyzer",
-      "url": "https://github.com/noisystreet/fanalyzer"
+      "@type": "ItemList",
+      "name": "noisystreet · 开源项目",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "hacc",
+            "description": "类 nvcc 的编译器。",
+            "url": "https://github.com/noisystreet/hacc",
+            "codeRepository": "https://github.com/noisystreet/hacc",
+            "programmingLanguage": "C++"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "coolruntime",
+            "description": "类 CUDA 的运行时。",
+            "url": "https://github.com/noisystreet/coolruntime",
+            "codeRepository": "https://github.com/noisystreet/coolruntime",
+            "programmingLanguage": "C++"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "ctxas",
+            "description": "PTX 工具链：占据 ptxas 的位置（PTX → 校验 → cubin），与 hacc 衔接，探究 PTX / SASS / cubin 的编码细节。",
+            "url": "https://github.com/noisystreet/ctxas",
+            "codeRepository": "https://github.com/noisystreet/ctxas",
+            "programmingLanguage": "C++"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "hawthorn_os",
+            "description": "用 Rust 编写的操作系统。",
+            "url": "https://github.com/noisystreet/hawthorn_os",
+            "codeRepository": "https://github.com/noisystreet/hawthorn_os",
+            "programmingLanguage": "Rust"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "cuda_uarch",
+            "description": "用 CUDA 探测 GPU 微架构。",
+            "url": "https://github.com/noisystreet/cuda_uarch",
+            "codeRepository": "https://github.com/noisystreet/cuda_uarch",
+            "programmingLanguage": "Cuda"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "cpu_uarch",
+            "description": "探测 CPU 微架构。",
+            "url": "https://github.com/noisystreet/cpu_uarch",
+            "codeRepository": "https://github.com/noisystreet/cpu_uarch",
+            "programmingLanguage": "C++"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "CrabMate",
+            "description": "基于 Rust 构建的 Agent。",
+            "url": "https://github.com/noisystreet/CrabMate",
+            "codeRepository": "https://github.com/noisystreet/CrabMate",
+            "programmingLanguage": "Rust"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "worbrow",
+            "description": "Agent 搜索 CLI：驱动本地无头浏览器（Chrome / Firefox，自建 CDP / Marionette）检索网页，并提供原生 MCP 工具。",
+            "url": "https://github.com/noisystreet/worbrow",
+            "codeRepository": "https://github.com/noisystreet/worbrow",
+            "programmingLanguage": "Rust"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "seekit",
+            "description": "面向 CLI 与 Agent 的 Rust 搜索工具。",
+            "url": "https://github.com/noisystreet/seekit",
+            "codeRepository": "https://github.com/noisystreet/seekit",
+            "programmingLanguage": "Rust"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "SoftwareSourceCode",
+            "name": "fanalyzer",
+            "description": "Rust 基金分析工具，提供 CLI、Web 与 MCP 三种接入方式，面向个人研究与 Agent 集成。",
+            "url": "https://github.com/noisystreet/fanalyzer",
+            "codeRepository": "https://github.com/noisystreet/fanalyzer",
+            "programmingLanguage": "Rust"
+          }
+        }
+      ]
     }
   ]
 }
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到正文</a>
 <div class="wrap">
   <header>
     <div class="brand">
-      <h1><a href="index.html">noisystreet</a></h1>
+      <h1><a href="./">noisystreet</a></h1>
       <p>读万卷书，行万里路。</p>
     </div>
     <nav class="top-nav" aria-label="站点导航">
-      <a href="index.html">文档笔记</a>
+      <a href="./">文档笔记</a>
       <a href="projects.html" aria-current="page">开源项目</a>
       <a href="https://github.com/noisystreet/" rel="noopener">GitHub</a>
     </nav>
   </header>
 
+  <main id="main">
   <nav class="cat-nav" aria-label="开源项目分类">
     <span class="total">共 10 个</span>
     <a href="#cat-compiler">编译器与运行时<span class="n">3</span></a>
@@ -226,6 +306,7 @@
       </li>
     </ul>
   </section>
+  </main>
 
   <footer>
     <span>© 2026 noisystreet</span>
