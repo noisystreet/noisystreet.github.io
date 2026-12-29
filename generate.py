@@ -45,7 +45,7 @@ CARD = (
 REPO_ITEM = (
     '      <li>\n'
     '        <a href="{url}">\n'
-    '          <span class="repo-name">{name}：</span>\n'
+    '          <span class="repo-name">{name}</span>\n'
     '          <span class="repo-desc">{desc}</span>\n'
     '          <span class="meta">{meta}</span>\n'
     '        </a>\n'
