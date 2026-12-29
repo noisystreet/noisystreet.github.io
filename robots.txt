@@ -2,3 +2,18 @@ User-agent: *
 Allow: /
 
 Sitemap: https://noisystreet.github.io/sitemap.xml
+Sitemap: https://noisystreet.github.io/gpu_internal/sitemap.xml
+Sitemap: https://noisystreet.github.io/x86_64_assembly/sitemap.xml
+Sitemap: https://noisystreet.github.io/deep_dive_into_cuda/sitemap.xml
+Sitemap: https://noisystreet.github.io/cuda-programming/sitemap.xml
+Sitemap: https://noisystreet.github.io/deep_dive_into_llvm/sitemap.xml
+Sitemap: https://noisystreet.github.io/linux_driver_tutorial/sitemap.xml
+Sitemap: https://noisystreet.github.io/linux_operating_system/sitemap.xml
+Sitemap: https://noisystreet.github.io/hpc-notes/sitemap.xml
+Sitemap: https://noisystreet.github.io/python_source_internal/sitemap.xml
+Sitemap: https://noisystreet.github.io/agent_applications/sitemap.xml
+Sitemap: https://noisystreet.github.io/deep_dive_into_llamacpp/sitemap.xml
+Sitemap: https://noisystreet.github.io/deep_dive_into_torch_compile/sitemap.xml
+Sitemap: https://noisystreet.github.io/llm_inference_optimization/sitemap.xml
+Sitemap: https://noisystreet.github.io/github_expert/sitemap.xml
+Sitemap: https://noisystreet.github.io/philosophy_of_software_development/sitemap.xml

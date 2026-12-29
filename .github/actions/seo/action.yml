@@ -1,0 +1,28 @@
+name: Inject SEO metadata
+description: 为 Sphinx 构建产物补充 description、canonical、OG、Twitter、JSON-LD 与 sitemap。
+
+inputs:
+  root:
+    description: Sphinx 输出的 HTML 目录
+    required: false
+    default: _build/html
+  base-url:
+    description: 文档站首页 URL，例如 https://noisystreet.github.io/llvm/
+    required: true
+  site-name:
+    description: 文档站名称
+    required: true
+  description:
+    description: 文档站首页的 SEO 描述
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SEO_ROOT: ${{ inputs.root }}
+        SEO_BASE_URL: ${{ inputs.base-url }}
+        SEO_SITE_NAME: ${{ inputs.site-name }}
+        SEO_DESCRIPTION: ${{ inputs.description }}
+      run: python3 "${{ github.action_path }}/seo.py"
