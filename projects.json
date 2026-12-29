@@ -65,6 +65,12 @@
       "category": "arch"
     },
     {
+      "slug": "hpc-notes",
+      "title": "高性能计算笔记",
+      "desc": "性能分析、访存优化、SIMD、OpenMP/MPI 与高性能工具链，附可编译运行并带结果校验的示例。",
+      "category": "arch"
+    },
+    {
       "slug": "python_source_internal",
       "title": "CPython 源码深度解读",
       "desc": "从对象模型、字节码求值到编译器、GC、并发与扩展机制，系统梳理 CPython 内部实现。",
